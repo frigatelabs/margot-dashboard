@@ -25,7 +25,7 @@
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
   let P = null;           // private data
-  let S = { tasks: [], appts: [] };   // checklist + appointments from the data file
+  let S = { appts: [] };   // appointments from the data file
   let ctx = null;         // computed state
   let activeTab = "surv";
 
@@ -69,12 +69,11 @@
       location.reload();
     };
     const seed = {
-      tasks: (P.checklist || []).map((c) => ({ id: c.id, text: c.text, wk: c.wk || null, done: !!c.done })),
       appts: (P.appointments || []).map((a, i) => ({ id: "a" + i, ...a }))
     };
     S = seed;
     compute();
-    renderHero(); renderSize(); renderTip(); renderContacts(); renderSources();
+    renderHero(); renderSize(); renderTip(); renderTogether(); renderContacts(); renderSources();
     renderShared();
     renderCharts();
     scheduleDayRollover();
@@ -139,16 +138,15 @@
   function renderSize() {
     const w = Math.min(40, Math.max(20, ctx.wk));
     const s = R.size.find((x) => x.wk === w);
-    $("fruitEmoji").textContent = s.fruit;
-    $("fruitName").textContent = `About ${s.name}`;
+    $("fruitEmoji").textContent = s.fe;
+    $("fruitName").textContent = s.fun;
     $("sizeNums").innerHTML = `<b>${lbOz(s.g)}</b> · ${grams(s.g)} · about ${s.in} in long`;
-    const o = nearestObject(s.g);
-    $("objLine").textContent = `${o.e}  About the weight of ${o.name}`;
+    $("produceLine").textContent = `${s.fruit}  In produce terms: ${s.name}`;
     $("sizeStrip").innerHTML = [w - 1, w, w + 1].map((k) => {
       const x = R.size.find((z) => z.wk === k);
       if (!x) return `<div class="ss empty"></div>`;
       const tag = k === w ? "This week" : k < w ? "Last week" : "Next week";
-      return `<div class="ss${k === w ? " now" : ""}"><span class="ss-e">${x.fruit}</span><span class="ss-w">${tag}</span><span class="ss-g">${lbOz(x.g)}</span></div>`;
+      return `<div class="ss${k === w ? " now" : ""}" title="${esc(x.fun)}"><span class="ss-e">${x.fe}</span><span class="ss-w">${tag}</span><span class="ss-g">${lbOz(x.g)}</span></div>`;
     }).join("");
   }
 
@@ -170,10 +168,30 @@
     draw();
   }
 
+  // ── For the two of you: a quote, a conversation, a baby basic (each rotates daily) ──
+  function renderTogether() {
+    const T = window.TOGETHER; if (!T) return;
+    const day = Math.floor((TODAY - new Date(2026, 0, 1)) / DAY);
+    const idx = { quote: day % T.quotes.length, talk: (day * 7) % T.talks.length, basic: (day * 5) % T.basics.length };
+    const draw = {
+      quote() { const q = T.quotes[idx.quote];
+        $("tgQuote").textContent = q.idea ? q.q : `\u201C${q.q}\u201D`;
+        $("tgBy").textContent = `${q.idea ? "The idea, from " : "\u2014 "}${q.by}${q.src ? ", " + q.src : ""}`; },
+      talk() { const t = T.talks[idx.talk]; $("tgTalkTag").textContent = t.tag; $("tgTalk").textContent = t.q; },
+      basic() { const b = T.basics[idx.basic]; $("tgBasicTag").textContent = b.tag; $("tgBasic").textContent = b.t; $("tgBasicSrc").textContent = "Source: " + b.s; }
+    };
+    const len = { quote: T.quotes.length, talk: T.talks.length, basic: T.basics.length };
+    Object.keys(draw).forEach((k) => draw[k]());
+    document.querySelectorAll(".together [data-next]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.next; idx[k] = (idx[k] + 1) % len[k]; draw[k]();
+    }));
+  }
+
   function renderContacts() {
     $("contacts").innerHTML = (P.contacts || []).map((c) => {
       const tel = c.phone ? `<a href="tel:${c.phone.replace(/[^\d+]/g, "")}">${c.phone}</a>` : `<span class="add">add in editor</span>`;
-      return `<div class="contact"><div><b>${c.label}</b>${c.who || ""}</div>${tel}</div>`;
+      const map = c.map ? ` <a class="map" href="${esc(c.map)}" target="_blank" rel="noopener">Directions</a>` : "";
+      return `<div class="contact"><div><b>${esc(c.label)}</b>${esc(c.who || "")}${map}</div>${tel}</div>`;
     }).join("");
   }
 
@@ -277,7 +295,7 @@
   }
 
   // ── Appointments, checklist, growth list ──
-  function renderShared() { renderUpcoming(); renderChecklist(); renderGrowthList(); }
+  function renderShared() { renderUpcoming(); renderGrowthList(); }
 
   // ── Upcoming ──
   function renderUpcoming() {
@@ -312,24 +330,6 @@
     }).join("");
   }
 
-  // ── Tasks ──
-  // Ticks save on this phone; items marked done in the data file show as done everywhere.
-  const ticked = (c) => c.done || store.get("chk." + c.id) === "1";
-  function renderChecklist() {
-    const list = (S.tasks || []).map((c) => ({ ...c, done: ticked(c), fixed: !!c.done }));
-    const nDone = list.filter((c) => c.done).length;
-    $("checkCount").textContent = list.length ? `${nDone} of ${list.length} done` : "";
-    list.sort((a, b) => a.done - b.done || (a.wk || 99) - (b.wk || 99));
-    $("checklist").innerHTML = list.map((c) => {
-      const soon = !c.done && c.wk && c.wk <= ctx.wk + 2;
-      return `<li><label class="${c.done ? "done" : ""}${soon ? " due-now" : ""}"><input type="checkbox" data-id="${esc(c.id)}" ${c.done ? "checked" : ""}${c.fixed ? " disabled" : ""}>` +
-        `<span>${esc(c.text)}</span>${c.wk ? `<span class="wk">by ${c.wk}w</span>` : ""}</label></li>`;
-    }).join("");
-    $("checklist").querySelectorAll("input").forEach((i) => i.addEventListener("change", () => {
-      i.checked ? store.set("chk." + i.dataset.id, "1") : store.del("chk." + i.dataset.id);
-      renderChecklist();
-    }));
-  }
   // Re-render for the new day at midnight, or when the page comes back after the date changed.
   function scheduleDayRollover() {
     if (qd) return;

@@ -23,7 +23,7 @@
     <img class="lock-mono" src="assets/monogram.jpg" alt="">
     <h1 class="script">Our countdown</h1>
     <p>Private page. Enter the family passphrase.</p>
-    <input id="pass" type="password" placeholder="Password" aria-label="Passphrase" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
+    <input id="pass" type="password" placeholder="Passphrase" aria-label="Passphrase" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
     <label class="remember"><input id="remember" type="checkbox" checked> Remember on this device</label>
     <button type="submit" class="btn-primary">Open</button>
     <p id="lockErr" class="lock-err" role="alert"></p>
@@ -68,13 +68,13 @@
           <p id="sizeNums" class="size-nums"></p>
         </div>
       </div>
-      <p id="objLine" class="obj"></p>
+      <p id="produceLine" class="obj"></p>
       <div id="sizeStrip" class="size-strip"></div>
     </article>
 
     <article class="card tip">
       <div class="card-top">
-        <h2 class="label">Today's tip</h2>
+        <h2 class="label">Pregnancy tip</h2>
         <div class="tip-nav">
           <span id="tipCount" class="count-sm"></span>
           <button id="tipPrev" class="icon-btn" aria-label="Previous tip">‹</button>
@@ -96,6 +96,28 @@
       </ul>
       <div id="contacts" class="contacts"></div>
     </article>
+  </section>
+
+  <section class="card together" aria-label="For the two of you">
+    <h2 class="label">For the two of you</h2>
+    <div class="tg-grid">
+      <div class="tg tg-quote">
+        <div class="tg-top"><span class="tg-k">Thought for today</span><button class="icon-btn" data-next="quote" aria-label="Another quote">›</button></div>
+        <blockquote id="tgQuote" class="tg-q"></blockquote>
+        <p id="tgBy" class="tg-by"></p>
+      </div>
+      <div class="tg tg-talk">
+        <div class="tg-top"><span class="tg-k">Talk about tonight</span><button class="icon-btn" data-next="talk" aria-label="Another question">›</button></div>
+        <span id="tgTalkTag" class="tg-tag"></span>
+        <p id="tgTalk" class="tg-talk-q"></p>
+      </div>
+      <div class="tg tg-basic">
+        <div class="tg-top"><span class="tg-k">Baby basics</span><button class="icon-btn" data-next="basic" aria-label="Another baby basic">›</button></div>
+        <span id="tgBasicTag" class="tg-tag sage"></span>
+        <p id="tgBasic" class="tg-basic-t"></p>
+        <p id="tgBasicSrc" class="tg-by"></p>
+      </div>
+    </div>
   </section>
 
   <article class="card odds">
@@ -145,14 +167,6 @@
     </article>
   </section>
 
-  <article class="card">
-    <div class="card-top">
-      <h2 class="label">Before she arrives</h2>
-      <span id="checkCount" class="count-sm"></span>
-    </div>
-    <ul id="checklist" class="checklist"></ul>
-    <p class="foot-line">Ticks save on this phone.</p>
-  </article>
 
   <footer class="foot">
     <img class="shells" src="assets/shells.jpg" alt="">
@@ -166,6 +180,7 @@
 <div id="tooltip" class="tooltip" role="status" hidden></div>
 
 <script src="data/public.js"></script>
+<script src="data/together.js"></script>
 <script src="data/private.enc.js"></script>
 <script src="js/vault.js"></script>
 <script src="js/charts.js"></script>
