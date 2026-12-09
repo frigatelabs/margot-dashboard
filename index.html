@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF6EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Margot">
+<title>Margot · Countdown</title>
+<link rel="icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- Passcode screen -->
+<section id="lock" class="lock" hidden>
+  <form id="lockForm" class="lock-card" autocomplete="off">
+    <img class="lock-mono" src="assets/monogram.jpg" alt="">
+    <h1 class="script">Our countdown</h1>
+    <p>Private page. Enter the family passphrase.</p>
+    <input id="pass" type="password" placeholder="word-word-word" aria-label="Passphrase" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
+    <label class="remember"><input id="remember" type="checkbox" checked> Remember on this device</label>
+    <button type="submit" class="btn-primary">Open</button>
+    <p id="lockErr" class="lock-err" role="alert"></p>
+  </form>
+</section>
+
+<!-- Dashboard -->
+<main id="app" hidden>
+
+  <header class="topbar">
+    <img class="mono" src="assets/monogram.jpg" alt="">
+    <span id="topName" class="topbar-name"></span>
+    <button id="lockBtn" class="chip">Lock</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p id="eyebrow" class="label"></p>
+      <div class="count">
+        <span id="daysLeft" class="count-n"></span>
+        <span class="count-l"><span id="daysWord"></span> <span id="babyName" class="script"></span></span>
+      </div>
+      <p id="gaLine" class="ga-line"></p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><img src="assets/sconset.jpg" alt=""></div>
+    <div id="track" class="track" aria-label="Pregnancy progress"></div>
+    <dl class="stats">
+      <div><dt>Pregnant</dt><dd id="sWeeks"></dd></div>
+      <div><dt>Of the way</dt><dd id="sPct"></dd></div>
+      <div><dt id="sNextL"></dt><dd id="sNext"></dd></div>
+      <div><dt id="sStitchL"></dt><dd id="sStitch"></dd></div>
+    </dl>
+  </section>
+
+  <section class="row three">
+    <article class="card size">
+      <h2 class="label">Size this week</h2>
+      <div class="size-row">
+        <div id="fruitEmoji" class="fruit"></div>
+        <div>
+          <p id="fruitName" class="size-name"></p>
+          <p id="sizeNums" class="size-nums"></p>
+        </div>
+      </div>
+      <p id="objLine" class="obj"></p>
+      <div id="sizeStrip" class="size-strip"></div>
+    </article>
+
+    <article class="card tip">
+      <div class="card-top">
+        <h2 class="label">Today's tip</h2>
+        <div class="tip-nav">
+          <span id="tipCount" class="count-sm"></span>
+          <button id="tipPrev" class="icon-btn" aria-label="Previous tip">‹</button>
+          <button id="tipNext" class="icon-btn" aria-label="Next tip">›</button>
+        </div>
+      </div>
+      <p id="tipText" class="tip-text"></p>
+      <p id="tipSrc" class="foot-line src"></p>
+    </article>
+
+    <article class="card alert">
+      <h2 class="label">Go to L&amp;D now if</h2>
+      <ul class="alert-list">
+        <li>Regular tightening or cramps, 4–6+ in an hour</li>
+        <li>Leaking fluid, or any bleeding</li>
+        <li>Pelvic pressure or a low backache that comes and goes</li>
+        <li>She's moving noticeably less than her normal</li>
+        <li>Bad headache, vision changes, or pain under the right ribs</li>
+      </ul>
+      <div id="contacts" class="contacts"></div>
+    </article>
+  </section>
+
+  <article class="card odds">
+    <div class="card-head">
+      <div>
+        <h2 class="label">If she arrived this week</h2>
+        <p id="survHeadline" class="headline"></p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="surv" class="on" aria-selected="true">Survival</button>
+        <button role="tab" data-tab="comp" aria-selected="false">Complications</button>
+        <button role="tab" data-tab="stay" aria-selected="false">Hospital stay</button>
+      </div>
+    </div>
+    <div id="pane-surv" class="pane">
+      <div id="survChart" class="chart"></div>
+      <p class="note">Share of live-born babies who went home from the hospital, by the week they were born. Filled dots are the weeks still ahead.</p>
+    </div>
+    <div id="pane-comp" class="pane" hidden>
+      <div id="compLegend" class="legend"></div>
+      <div id="compChart" class="chart"></div>
+      <div id="compDetail" class="detail"></div>
+    </div>
+    <div id="pane-stay" class="pane" hidden>
+      <div id="stayChart" class="chart"></div>
+      <p class="note">Median days in the hospital for babies who went home, by the week they were born. From 26 to 32 weeks, each extra week cut the stay by at least 8 days.</p>
+    </div>
+    <p class="caveat">Averages from large US research networks, not a prediction for Margot. Ask MFM about her own odds. Sources are at the bottom.</p>
+  </article>
+
+  <section class="row two">
+    <article class="card">
+      <h2 class="label">Upcoming</h2>
+      <ol id="upcoming" class="timeline"></ol>
+      <button id="moreBtn" class="more-btn" hidden></button>
+      <details class="past">
+        <summary>Past visits</summary>
+        <ol id="past" class="timeline past-list"></ol>
+      </details>
+    </article>
+
+    <article class="card">
+      <h2 class="label">Growth</h2>
+      <p class="sub">Typical weight by week, with Margot's scan estimates. The shaded band is roughly the 10th to 90th percentile.</p>
+      <div id="growthChart" class="chart"></div>
+      <ul id="scanList" class="scan-list"></ul>
+    </article>
+  </section>
+
+  <article class="card">
+    <div class="card-top">
+      <h2 class="label">Before she arrives</h2>
+      <span id="checkCount" class="count-sm"></span>
+    </div>
+    <ul id="checklist" class="checklist"></ul>
+    <p class="foot-line">Ticks save on this phone.</p>
+  </article>
+
+  <footer class="foot">
+    <img class="shells" src="assets/shells.jpg" alt="">
+    <h3 class="label">Sources</h3>
+    <ol id="sources"></ol>
+    <p>Guidance as of December 2026. Re-check before acting. This isn't medical advice; the OB and MFM have the final word.</p>
+    <p><a href="edit.html">Edit appointments and details</a></p>
+  </footer>
+</main>
+
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+
+<script src="data/public.js"></script>
+<script src="data/private.enc.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

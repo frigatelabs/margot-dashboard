@@ -1,0 +1,154 @@
+// ─────────────────────────────────────────────────────────────
+//  Reference data — published, population-level numbers only.
+//  Nothing personal lives here (that's in private.enc.js).
+// ─────────────────────────────────────────────────────────────
+
+window.REF = {
+
+  // ── Survival to hospital discharge, % of live-born infants, by completed week ──
+  // 22–28 wk: NICHD Neonatal Research Network, 10,877 infants born 2013–2018 at 19 US centers.
+  //           Bell EF et al. JAMA 2022;327(3):248-263. Table 2.
+  // 29–36 wk: NICHD MFMU Network APEX cohort, 8,334 singletons born 2008–2011 at 25 US hospitals.
+  //           Manuck TA et al. Am J Obstet Gynecol 2016;215(1):103.e1-14. Table 3 (100 − death %).
+  survival: [
+    { wk: 22, pct: 10.9, n: "60/549",    src: "bell" },
+    { wk: 23, pct: 49.4, n: "535/1083",  src: "bell" },
+    { wk: 24, pct: 69.9, n: "972/1391",  src: "bell" },
+    { wk: 25, pct: 79.2, n: "1266/1599", src: "bell" },
+    { wk: 26, pct: 87.6, n: "1608/1835", src: "bell" },
+    { wk: 27, pct: 90.3, n: "1787/1979", src: "bell" },
+    { wk: 28, pct: 94.0, n: "2267/2412", src: "bell" },
+    { wk: 29, pct: 98.1, n: "209/213",   src: "manuck" },
+    { wk: 30, pct: 98.5, n: "258/262",   src: "manuck" },
+    { wk: 31, pct: 99.0, n: "309/312",   src: "manuck" },
+    { wk: 32, pct: 99.8, n: "450/451",   src: "manuck" },
+    { wk: 33, pct: 99.8, n: "638/639",   src: "manuck" },
+    { wk: 34, pct: 100,  n: "1058/1058", src: "manuck" },
+    { wk: 35, pct: 100,  n: "1477/1477", src: "manuck" },
+    { wk: 36, pct: 100,  n: "3117/3117", src: "manuck" }
+  ],
+
+  // ── Outcome mix by completed week (each baby counted once, most severe category) ──
+  // Manuck 2016, Table 3. major = IVH III/IV, seizures, HIE, NEC II/III, BPD, or PPHN.
+  // minor = treated hypotension, IVH I/II, NEC I, RDS, or treated jaundice.
+  // los = median hospital stay for survivors, days (Table 5).
+  outcomes: [
+    { wk: 23, death: 44.2, major: 44.2, minor: 9.3,  none: 2.3,  los: 120 },
+    { wk: 24, death: 31.6, major: 52.6, minor: 15.8, none: 0.0,  los: 101.5 },
+    { wk: 25, death: 12.1, major: 54.8, minor: 31.5, none: 1.6,  los: 91 },
+    { wk: 26, death: 11.2, major: 52.1, minor: 34.9, none: 1.8,  los: 82 },
+    { wk: 27, death: 8.2,  major: 40.3, minor: 48.4, none: 3.1,  los: 68 },
+    { wk: 28, death: 2.0,  major: 21.9, minor: 73.5, none: 2.6,  los: 58 },
+    { wk: 29, death: 1.9,  major: 22.5, minor: 69.0, none: 6.6,  los: 50 },
+    { wk: 30, death: 1.5,  major: 13.7, minor: 78.6, none: 6.1,  los: 40 },
+    { wk: 31, death: 1.0,  major: 7.1,  minor: 81.7, none: 10.3, los: 32 },
+    { wk: 32, death: 0.2,  major: 8.7,  minor: 76.3, none: 14.9, los: 22 },
+    { wk: 33, death: 0.2,  major: 4.2,  minor: 63.5, none: 32.1, los: 15 },
+    { wk: 34, death: 0.0,  major: 4.4,  minor: 51.0, none: 44.6, los: 10 },
+    { wk: 35, death: 0.0,  major: 2.8,  minor: 27.2, none: 69.9, los: 3 },
+    { wk: 36, death: 0.0,  major: 1.8,  minor: 15.9, none: 82.4, los: 3 }
+  ],
+
+  // ── Specific complications, 22–28 wk (Bell 2022, Table 3) ──
+  // % of survivors (IVH, NEC >12 h; sepsis >3 d; ROP of those examined; BPD 2–3 of those graded).
+  complications: [
+    { wk: 22, ivh: 38.2, nec: 11.9, sepsis: 46.2, rop: 31.4, bpd: 76.6 },
+    { wk: 23, ivh: 36.4, nec: 15.2, sepsis: 41.0, rop: 38.1, bpd: 55.9 },
+    { wk: 24, ivh: 24.6, nec: 11.6, sepsis: 33.5, rop: 31.8, bpd: 48.9 },
+    { wk: 25, ivh: 17.3, nec: 11.5, sepsis: 25.6, rop: 19.1, bpd: 36.6 },
+    { wk: 26, ivh: 11.5, nec: 8.1,  sepsis: 18.4, rop: 10.2, bpd: 29.8 },
+    { wk: 27, ivh: 7.5,  nec: 7.2,  sepsis: 12.7, rop: 4.4,  bpd: 21.7 },
+    { wk: 28, ivh: 5.3,  nec: 5.4,  sepsis: 7.7,  rop: 2.0,  bpd: 12.4 }
+  ],
+  complicationLabels: {
+    ivh:    ["Severe brain bleed", "IVH grade III–IV"],
+    nec:    ["Bowel inflammation", "NEC stage ≥ IIA"],
+    sepsis: ["Late-onset infection", "Sepsis / meningitis"],
+    rop:    ["Severe eye disease", "ROP stage ≥ 3"],
+    bpd:    ["Chronic lung disease", "BPD grade 2–3 at 36 wk"]
+  },
+
+  // ── Size by week ──
+  // grams: Hadlock FP et al. Radiology 1991;181:129-133 (50th percentile EFW; SD ≈ ±12.7%).
+  // inches: typical crown-to-heel length (approximate, commonly cited reference values).
+  size: [
+    { wk: 20, g: 331,  in: 10.1, fruit: "🍌", name: "a banana" },
+    { wk: 21, g: 399,  in: 10.5, fruit: "🥕", name: "a big carrot" },
+    { wk: 22, g: 478,  in: 10.9, fruit: "🥭", name: "a large mango" },
+    { wk: 23, g: 568,  in: 11.4, fruit: "🌽", name: "an ear of corn" },
+    { wk: 24, g: 670,  in: 11.8, fruit: "🍠", name: "a big sweet potato" },
+    { wk: 25, g: 785,  in: 13.6, fruit: "🥬", name: "a head of napa cabbage" },
+    { wk: 26, g: 913,  in: 14.0, fruit: "🌿", name: "a bunch of scallions" },
+    { wk: 27, g: 1055, in: 14.4, fruit: "🥦", name: "a head of cauliflower" },
+    { wk: 28, g: 1210, in: 14.8, fruit: "🍆", name: "a large eggplant" },
+    { wk: 29, g: 1379, in: 15.2, fruit: "🎃", name: "a butternut squash" },
+    { wk: 30, g: 1559, in: 15.7, fruit: "🥬", name: "a large cabbage" },
+    { wk: 31, g: 1751, in: 16.2, fruit: "🥥", name: "a coconut" },
+    { wk: 32, g: 1953, in: 16.7, fruit: "🥔", name: "a jicama" },
+    { wk: 33, g: 2162, in: 17.2, fruit: "🍍", name: "a pineapple" },
+    { wk: 34, g: 2377, in: 17.7, fruit: "🍈", name: "a cantaloupe" },
+    { wk: 35, g: 2595, in: 18.2, fruit: "🍈", name: "a honeydew melon" },
+    { wk: 36, g: 2813, in: 18.7, fruit: "🥬", name: "a head of romaine" },
+    { wk: 37, g: 3028, in: 19.1, fruit: "🌿", name: "a bunch of Swiss chard" },
+    { wk: 38, g: 3236, in: 19.6, fruit: "🧅", name: "a leek" },
+    { wk: 39, g: 3435, in: 20.0, fruit: "🍉", name: "a mini watermelon" },
+    { wk: 40, g: 3619, in: 20.2, fruit: "🎃", name: "a small pumpkin" }
+  ],
+
+  // Everyday objects by weight (approximate) — nearest one is shown.
+  objects: [
+    { g: 370,  e: "🥤", name: "a can of soda" },
+    { g: 454,  e: "☕", name: "a 1-lb bag of coffee beans" },
+    { g: 620,  e: "🏀", name: "a basketball" },
+    { g: 800,  e: "🥫", name: "two cans of soup" },
+    { g: 1000, e: "💧", name: "a 1-liter bottle of water" },
+    { g: 1300, e: "🍷", name: "a full bottle of wine" },
+    { g: 1600, e: "🍍", name: "a big pineapple" },
+    { g: 1900, e: "🥛", name: "a half-gallon of milk" },
+    { g: 2270, e: "🌾", name: "a 5-lb bag of flour" },
+    { g: 2500, e: "🍳", name: "a 10-inch cast-iron skillet" },
+    { g: 2800, e: "🍖", name: "a 6-lb pork shoulder" },
+    { g: 3200, e: "🎳", name: "a light bowling ball" },
+    { g: 3600, e: "🥛", name: "almost a gallon of milk" }
+  ],
+
+  // ── Daily tips. Picked by day from the ones whose week range includes today. ──
+  tips: [
+    { from: 27, to: 36, t: "Tdap window is open (27–36 weeks). ACOG recommends it every pregnancy so pertussis antibodies cross to the baby before birth — ask at the next OB visit if it isn't done.", s: "ACOG 2026 Maternal Immunization Schedule" },
+    { from: 30, to: 36, t: "RSV plan: either Abrysvo for Mom at 32w0d–36w6d in season, or the nirsevimab antibody shot for the baby after birth — one or the other, not both. Decide with the OB/pediatrician.", s: "ACOG 2026 schedule; Immunize.org" },
+    { from: 28, to: 40, t: "Learn her movement pattern. A common method: time how long 10 movements take, same time each day. If movement drops off from her normal, call L&D that day — don't wait until morning.", s: "NIH StatPearls: Decreased Fetal Movement" },
+    { from: 27, to: 40, t: "Go to sleep on your side from 28 weeks. Back-sleeping in late pregnancy was linked to higher stillbirth risk in observational studies. Waking up on your back is fine — just roll over.", s: "RCOG; Heazell et al., EClinicalMedicine 2018" },
+    { from: 20, to: 40, t: "Preeclampsia warning signs: headache that won't go away, spots or blurry vision, pain under the right ribs, sudden face/hand swelling, shortness of breath. Any of these = call now.", s: "ACOG: Preeclampsia and High Blood Pressure FAQ" },
+    { from: 24, to: 37, t: "With a stitch, preterm-labor signs mean go in, not wait and see: regular tightening (4–6+ an hour), pelvic pressure, low back ache that comes and goes, leaking fluid, or bleeding.", s: "ACOG PB 142 (Cerclage); ACOG Preterm Labor FAQ" },
+    { from: 26, to: 37, t: "Practice vs. real: Braxton Hicks are irregular and fade with rest, water, or a position change. True labor gets regular, closer, and stronger. Time them start-to-start.", s: "ACOG FAQ: How to Tell When Labor Begins" },
+    { from: 24, to: 34, t: "If preterm birth ever looks likely before 34 weeks, a steroid course (betamethasone) 24–48 hours before birth cuts breathing problems and brain bleeds. It's the single biggest lever — good to know the word.", s: "ACOG CO 713: Antenatal Corticosteroids" },
+    { from: 24, to: 32, t: "Before 32 weeks, magnesium sulfate given ahead of an imminent preterm birth lowers the risk of cerebral palsy. Another term worth recognizing if L&D mentions it.", s: "ACOG CO 455: Magnesium Sulfate for Neuroprotection" },
+    { from: 26, to: 36, t: "Ask which NICU level the delivery hospital has. Babies under 32 weeks generally do best at a Level III or IV unit. Know where you'd go if things moved early.", s: "AAP Policy: Levels of Neonatal Care (2023)" },
+    { from: 27, to: 34, t: "Pick a pediatrician now. Many offer free prenatal meet-and-greets, and the hospital will ask who it is. Ask about their approach to your vaccine schedule plans up front.", s: "AAP HealthyChildren.org" },
+    { from: 28, to: 36, t: "Pack the hospital bag early — by ~32 weeks given the stitch, not the usual 36. IDs, insurance cards, chargers, robe, and a preemie + newborn going-home outfit.", s: "Practical — earlier due to cerclage" },
+    { from: 30, to: 37, t: "Practice installing the PIPA urbn (rigid LATCH, no base) in both cars, then have a certified tech check it. NHTSA lists free car seat inspection stations by ZIP.", s: "NHTSA Car Seat Inspection" },
+    { from: 28, to: 34, t: "Order the breast pump through insurance now so it's home before 34 weeks. Aetna routes it via suppliers like Aeroflow or 1 Natural Way.", s: "Plan notes" },
+    { from: 35, to: 38, t: "GBS swab happens at 36w0d–37w6d — likely around the stitch-removal visit. Positive just means IV antibiotics in labor.", s: "ACOG CO 797: GBS Prevention" },
+    { from: 20, to: 40, t: "Heartburn: smaller meals, stay upright 2–3 hours after eating, raise the head of the bed. Calcium-carbonate antacids are generally considered OK — confirm with the OB.", s: "ACOG FAQ: Problems of the Digestive System" },
+    { from: 20, to: 40, t: "Safe sleep setup: baby on her back, firm flat surface, nothing else in the bassinet, in your room for at least the first 6 months. No inclined sleepers or loungers.", s: "AAP Safe Sleep Policy (2022)" },
+    { from: 28, to: 40, t: "Vitamin K at birth isn't a vaccine — it prevents rare but dangerous bleeding in newborns. AAP recommends it for every baby, separate from any vaccine timing choices.", s: "AAP Policy: Vitamin K (2022)" },
+    { from: 28, to: 38, t: "Decide on cord blood before delivery. ACOG encourages free public donation; private banking isn't routinely recommended. Either requires setup in advance.", s: "ACOG CO 771: Umbilical Cord Blood Banking" },
+    { from: 30, to: 37, t: "Start leave paperwork (FMLA, short-term disability, NJ family leave if her employer qualifies) — HR forms often need an OB signature and take a couple of weeks.", s: "Practical" },
+    { from: 28, to: 40, t: "Activity after a cerclage follows MFM's limits, not the general 150-min/week guideline. Ask specifically about walking distance, lifting, and pelvic rest through 37 weeks.", s: "ACOG CO 804: Exercise in Pregnancy" },
+    { from: 30, to: 40, t: "Line up help for the first two weeks home — meals, Myka walks, night support. ACOG recommends a postpartum check-in within 3 weeks of birth.", s: "ACOG CO 736: Optimizing Postpartum Care" },
+    { from: 20, to: 40, t: "Leg cramps at night: stretch calves before bed (pull toes toward shins), stay hydrated, and keep moving during the day within the activity limits.", s: "ACOG FAQ: Back Pain / Leg Cramps" },
+    { from: 26, to: 40, t: "Mild ankle swelling late in the day is normal — feet up, side lying. Sudden swelling of the face or hands, or one leg much bigger than the other, is a call.", s: "ACOG FAQ" },
+    { from: 32, to: 37, t: "Write a one-page birth preferences sheet and go over it at a ~34-week visit. Include what you'd want if she arrives early (NICU, donor milk, skin-to-skin).", s: "Practical" },
+    { from: 34, to: 40, t: "Stay within easy reach of the delivery hospital. ACOG says travel is generally fine until ~36 weeks for uncomplicated pregnancies — with a stitch, MFM's word wins.", s: "ACOG CO 746: Air Travel During Pregnancy" },
+    { from: 20, to: 40, t: "Free Count the Kicks app makes daily movement tracking a 2-minute habit and keeps a history you can show the OB.", s: "CountTheKicks.org" },
+    { from: 37, to: 42, t: "After the stitch is out, labor can start on its own any time — or not for weeks. Keep the bag in the car and the PIPA in place.", s: "ACOG PB 142" }
+  ],
+
+  sources: [
+    ["Bell EF et al. Mortality, In-Hospital Morbidity, Care Practices, and 2-Year Outcomes for Extremely Preterm Infants in the US, 2013–2018. JAMA 2022;327(3):248-263.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767441/"],
+    ["Manuck TA et al. Preterm Neonatal Morbidity and Mortality by Gestational Age: A Contemporary Cohort. Am J Obstet Gynecol 2016;215(1):103.e1-14.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4921282/"],
+    ["Hadlock FP et al. In Utero Analysis of Fetal Growth: A Sonographic Weight Standard. Radiology 1991;181:129-133.", "https://pubmed.ncbi.nlm.nih.gov/1887021/"],
+    ["ACOG 2026 Maternal Immunization Schedule.", "https://www.acog.org/programs/immunization-for-women"],
+    ["NICHD Extremely Preterm Birth Outcomes Tool (individualized estimates for 22–25 wk).", "https://www.nichd.nih.gov/research/supported/EPBO"]
+  ]
+};

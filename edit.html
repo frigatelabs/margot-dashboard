@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Edit · Countdown</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/edit.css">
+</head>
+<body>
+<main>
+  <h1>Edit appointments &amp; details</h1>
+  <p>Change appointments, checklist items, phone numbers, scan weights, past visits or the passphrase here.</p>
+  <p>Unlock, edit the JSON, then download the new file and upload it to the repo's <code>data/</code> folder.</p>
+
+  <div class="row">
+    <input id="pass" type="password" placeholder="Current passphrase" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button id="unlock">Unlock</button>
+    <a href="./" class="back">← Back to dashboard</a>
+  </div>
+  <div id="msg" class="msg"></div>
+
+  <section id="editor" hidden>
+    <textarea id="json" spellcheck="false"></textarea>
+    <div class="row">
+      <input id="newPass" type="password" placeholder="New passphrase (leave blank to keep)" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <button id="save">Encrypt &amp; download private.enc.js</button>
+      <button id="check" class="alt">Check JSON</button>
+    </div>
+    <ol>
+      <li>Dates are <code>YYYY-MM-DD</code>. Add scan weights to <code>scans</code> to plot them on the growth chart.</li>
+      <li>Appointments: <code>kind</code> is <code>visit</code>, <code>scan</code> or <code>event</code>. For a window you still need to book, add <code>"end"</code> and <code>"tbd": true</code>. Checklist: add <code>"done": true</code> to show it done on every phone.</li>
+      <li>In GitHub: open the <code>data</code> folder → <b>Add file → Upload files</b> → drop the downloaded <code>private.enc.js</code> → <b>Commit</b>. Live in ~1 minute.</li>
+      <li>If you changed the passphrase, every phone will ask for the new one once. Use 3 or more random words.</li>
+    </ol>
+  </section>
+</main>
+<script src="data/private.enc.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/edit.js"></script>
+</body>
+</html>
