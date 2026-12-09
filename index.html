@@ -69,6 +69,7 @@
         </div>
       </div>
       <p id="produceLine" class="obj"></p>
+      <p id="devLine" class="dev"></p>
       <div id="sizeStrip" class="size-strip"></div>
     </article>
 
@@ -113,9 +114,15 @@
       </div>
       <div class="tg tg-basic">
         <div class="tg-top"><span class="tg-k">Baby basics</span><button class="icon-btn" data-next="basic" aria-label="Another baby basic">›</button></div>
-        <span id="tgBasicTag" class="tg-tag sage"></span>
+        <div class="tg-tags"><span id="tgBasicTag" class="tg-tag sage"></span><span id="tgBasicEv" class="ev"></span></div>
         <p id="tgBasic" class="tg-basic-t"></p>
+        <p id="tgBasicNote" class="tg-note"></p>
         <p id="tgBasicSrc" class="tg-by"></p>
+      </div>
+      <div class="tg tg-hack">
+        <div class="tg-top"><span class="tg-k">Parent hack</span><button class="icon-btn" data-next="hack" aria-label="Another parent hack">›</button></div>
+        <span id="tgHackTag" class="tg-tag sand"></span>
+        <p id="tgHack" class="tg-basic-t"></p>
       </div>
     </div>
   </section>
@@ -168,10 +175,19 @@
   </section>
 
 
+  <article class="card research">
+    <div class="card-top">
+      <h2 class="label">Research &amp; questions for the doctors</h2>
+      <span class="count-sm">Tap a topic</span>
+    </div>
+    <div id="research" class="rs-list"></div>
+  </article>
+
   <footer class="foot">
     <img class="shells" src="assets/shells.jpg" alt="">
     <h3 class="label">Sources</h3>
     <ol id="sources"></ol>
+    <p><b>How we read the evidence:</b> primary studies and real data over press releases. Each baby basic is labeled by how strong the evidence is, and we say so where official advice rests on thin data, or where the data is strong regardless of who's saying it.</p>
     <p>Guidance as of December 2026. Re-check before acting. This isn't medical advice; the OB and MFM have the final word.</p>
     <p><a href="edit.html">Edit appointments and details</a></p>
   </footer>

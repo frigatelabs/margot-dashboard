@@ -73,7 +73,7 @@
     };
     S = seed;
     compute();
-    renderHero(); renderSize(); renderTip(); renderTogether(); renderContacts(); renderSources();
+    renderHero(); renderSize(); renderTip(); renderTogether(); renderContacts(); renderResearch(); renderSources();
     renderShared();
     renderCharts();
     scheduleDayRollover();
@@ -142,6 +142,8 @@
     $("fruitName").textContent = s.fun;
     $("sizeNums").innerHTML = `<b>${lbOz(s.g)}</b> · ${grams(s.g)} · about ${s.in} in long`;
     $("produceLine").textContent = `${s.fruit}  In produce terms: ${s.name}`;
+    $("devLine").innerHTML = s.dev ? `<b>This week:</b> ${esc(s.dev)} <span class="dev-src">Mayo Clinic</span>` : "";
+    $("devLine").hidden = !s.dev;
     $("sizeStrip").innerHTML = [w - 1, w, w + 1].map((k) => {
       const x = R.size.find((z) => z.wk === k);
       if (!x) return `<div class="ss empty"></div>`;
@@ -172,15 +174,23 @@
   function renderTogether() {
     const T = window.TOGETHER; if (!T) return;
     const day = Math.floor((TODAY - new Date(2026, 0, 1)) / DAY);
-    const idx = { quote: day % T.quotes.length, talk: (day * 7) % T.talks.length, basic: (day * 5) % T.basics.length };
+    // Different step sizes (coprime with each list's length) so every item shows once before anything repeats.
+    const idx = { quote: day % T.quotes.length, talk: (day * 7) % T.talks.length, basic: (day * 5) % T.basics.length, hack: (day * 3) % T.hacks.length };
     const draw = {
       quote() { const q = T.quotes[idx.quote];
         $("tgQuote").textContent = q.idea ? q.q : `\u201C${q.q}\u201D`;
         $("tgBy").textContent = `${q.idea ? "The idea, from " : "\u2014 "}${q.by}${q.src ? ", " + q.src : ""}`; },
       talk() { const t = T.talks[idx.talk]; $("tgTalkTag").textContent = t.tag; $("tgTalk").textContent = t.q; },
-      basic() { const b = T.basics[idx.basic]; $("tgBasicTag").textContent = b.tag; $("tgBasic").textContent = b.t; $("tgBasicSrc").textContent = "Source: " + b.s; }
+      basic() {
+        const b = T.basics[idx.basic], EV = { strong: "Strong data", some: "Some data", practice: "Practice wisdom", descriptive: "Observed norm", resource: "Resource" };
+        $("tgBasicTag").textContent = b.tag; $("tgBasic").textContent = b.t;
+        $("tgBasicEv").textContent = EV[b.ev] || ""; $("tgBasicEv").className = "ev " + (b.ev || "");
+        $("tgBasicNote").textContent = b.note || ""; $("tgBasicNote").hidden = !b.note;
+        $("tgBasicSrc").textContent = "Source: " + b.s;
+      },
+      hack() { const h = T.hacks[idx.hack]; $("tgHackTag").textContent = h.tag; $("tgHack").textContent = h.t; }
     };
-    const len = { quote: T.quotes.length, talk: T.talks.length, basic: T.basics.length };
+    const len = { quote: T.quotes.length, talk: T.talks.length, basic: T.basics.length, hack: T.hacks.length };
     Object.keys(draw).forEach((k) => draw[k]());
     document.querySelectorAll(".together [data-next]").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.next; idx[k] = (idx[k] + 1) % len[k]; draw[k]();
@@ -337,6 +347,21 @@
     const n = new Date(), next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 5);
     setTimeout(() => location.reload(), next - n);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && new Date().toDateString() !== dayKey) location.reload(); });
+  }
+
+  // ── Research & questions (from the encrypted data) ──
+  function renderResearch() {
+    const list = P.research || [], el = $("research");
+    el.closest(".card").hidden = !list.length;
+    el.innerHTML = list.map((r, i) => {
+      const table = r.table ? `<table class="rs-table"><thead><tr>${r.table[0].map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+        r.table.slice(1).map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + `</tbody></table>` : "";
+      const pts = (r.points || []).length ? `<ul class="rs-points">${r.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+      const ask = (r.ask || []).length ? `<div class="rs-ask"><p class="rs-h">Ask</p><ul>${r.ask.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+      const src = (r.sources || []).length ? `<p class="rs-src">Sources: ${r.sources.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>` : "";
+      return `<details class="rs"${i === 0 ? " open" : ""}><summary><span class="rs-title">${esc(r.title)}</span><span class="rs-chip ${esc(r.statusKind || "")}">${esc(r.status || "")}</span></summary>` +
+        `<div class="rs-body"><p class="rs-lead">${esc(r.lead || "")}</p>${table}${pts}${ask}${src}</div></details>`;
+    }).join("");
   }
 
   function renderSources() {
