@@ -54,7 +54,7 @@
       <div><dt>Pregnant</dt><dd id="sWeeks"></dd></div>
       <div><dt>Of the way</dt><dd id="sPct"></dd></div>
       <div><dt id="sNextL"></dt><dd id="sNext"></dd></div>
-      <div><dt id="sStitchL"></dt><dd id="sStitch"></dd></div>
+      <div><dt id="sKeyL"></dt><dd id="sKey"></dd></div>
     </dl>
   </section>
 
@@ -62,14 +62,13 @@
     <article class="card size">
       <h2 class="label">Size this week</h2>
       <div class="size-row">
-        <div id="fruitEmoji" class="fruit"></div>
-        <div>
+        <div id="sizeArt" class="size-art"></div>
+        <div class="size-txt">
           <p id="fruitName" class="size-name"></p>
           <p id="sizeNums" class="size-nums"></p>
+          <p id="produceLine" class="obj"></p>
         </div>
       </div>
-      <p id="produceLine" class="obj"></p>
-      <p id="devLine" class="dev"></p>
       <div id="sizeStrip" class="size-strip"></div>
     </article>
 
@@ -99,13 +98,49 @@
     </article>
   </section>
 
+  <section class="card wk" aria-label="Margot this week">
+    <div class="card-top">
+      <h2 class="label">Margot this week</h2>
+      <span id="wkBadge" class="wk-badge"></span>
+    </div>
+    <div class="wk-grid">
+      <div class="wk-main">
+        <p class="wk-k">What she's doing</p>
+        <p id="wkDoing" class="wk-doing"></p>
+        <p class="wk-k">She can already</p>
+        <div id="wkCan" class="wk-chips"></div>
+        <p id="wkNext" class="wk-next"></p>
+      </div>
+      <div class="wk-side">
+        <div class="wk-box">
+          <p class="wk-k">Abbey this week</p>
+          <p id="wkMom" class="wk-p"></p>
+        </div>
+        <div class="wk-box wk-try">
+          <div class="tg-tags"><span class="wk-k">Try this week</span><span id="wkEv" class="ev"></span></div>
+          <p id="wkTry" class="wk-p"></p>
+        </div>
+      </div>
+    </div>
+    <p id="wkSrc" class="wk-src"></p>
+  </section>
+
   <section class="card together" aria-label="For the two of you">
     <h2 class="label">For the two of you</h2>
     <div class="tg-grid">
-      <div class="tg tg-quote">
-        <div class="tg-top"><span class="tg-k">Thought for today</span><button class="icon-btn" data-next="quote" aria-label="Another quote">›</button></div>
-        <blockquote id="tgQuote" class="tg-q"></blockquote>
-        <p id="tgBy" class="tg-by"></p>
+      <div class="tg tg-expert">
+        <div class="tg-top"><span class="tg-k">From people who know</span><button class="icon-btn" data-next="expert" aria-label="Another expert">›</button></div>
+        <div class="ex-head"><p id="exWho" class="ex-who"></p><p id="exRole" class="ex-role"></p><span id="exEv" class="ev"></span></div>
+        <div class="ex-cols">
+          <div class="ex-body">
+            <blockquote id="exLine" class="tg-q ex-line"></blockquote>
+            <p id="exT" class="ex-t"></p>
+          </div>
+          <div class="ex-side">
+            <p id="exUs" class="ex-us"></p>
+            <p id="exSrc" class="tg-by"></p>
+          </div>
+        </div>
       </div>
       <div class="tg tg-talk">
         <div class="tg-top"><span class="tg-k">Talk about tonight</span><button class="icon-btn" data-next="talk" aria-label="Another question">›</button></div>
@@ -152,7 +187,7 @@
       <div id="stayChart" class="chart"></div>
       <p class="note">Median days in the hospital for babies who went home, by the week they were born. From 26 to 32 weeks, each extra week cut the stay by at least 8 days.</p>
     </div>
-    <p class="caveat">Averages from large US research networks, not a prediction for Margot. Ask MFM about her own odds. Sources are at the bottom.</p>
+    <p class="caveat">Averages from large US research networks, not a prediction for Margot. Ask your doctors about her own odds. Sources are at the bottom.</p>
   </article>
 
   <section class="row two">
@@ -188,7 +223,7 @@
     <h3 class="label">Sources</h3>
     <ol id="sources"></ol>
     <p><b>How we read the evidence:</b> primary studies and real data over press releases. Each baby basic is labeled by how strong the evidence is, and we say so where official advice rests on thin data, or where the data is strong regardless of who's saying it.</p>
-    <p>Guidance as of December 2026. Re-check before acting. This isn't medical advice; the OB and MFM have the final word.</p>
+    <p>Guidance as of December 2026. Re-check before acting. This isn't medical advice; your doctors have the final word.</p>
     <p><a href="edit.html">Edit appointments and details</a></p>
   </footer>
 </main>
@@ -197,6 +232,8 @@
 
 <script src="data/public.js"></script>
 <script src="data/together.js"></script>
+<script src="data/weekly.js"></script>
+<script src="data/illus.js"></script>
 <script src="data/private.enc.js"></script>
 <script src="js/vault.js"></script>
 <script src="js/charts.js"></script>

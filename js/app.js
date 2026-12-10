@@ -73,7 +73,12 @@
     };
     S = seed;
     compute();
-    renderHero(); renderSize(); renderTip(); renderTogether(); renderContacts(); renderResearch(); renderSources();
+    // Personal tips, talks and hacks live in the encrypted file and are merged in after unlock.
+    const X = P.extra || {}, T = window.TOGETHER || {};
+    if (X.tips) R.tips = R.tips.concat(X.tips);
+    ["talks", "hacks", "basics"].forEach((k) => { if (X[k] && T[k]) T[k] = T[k].concat(X[k]); });
+    if (window.ILLUS && !$("ilDefs")) document.body.insertAdjacentHTML("afterbegin", window.ILLUS.defs.replace("<svg ", '<svg id="ilDefs" '));
+    renderHero(); renderSize(); renderWeek(); renderTip(); renderTogether(); renderContacts(); renderResearch(); renderSources();
     renderShared();
     renderCharts();
     scheduleDayRollover();
@@ -93,15 +98,18 @@
     const gaDays = 280 - daysLeft;
     const ga = gaDays / 7;
     const wk = Math.floor(ga);
-    const stitchAppt = (S.appts || []).find((a) => /cerclage|stitch/i.test(a.title));
-    const stitchDate = stitchAppt ? parseDate(stitchAppt.date) : new Date(edd - (280 - P.stitchOutWeek * 7) * DAY);
+    const keyRe = P.keyMatch ? new RegExp(P.keyMatch, "i") : null;
+    const keyAppt = keyRe && (S.appts || []).find((a) => keyRe.test(a.title));
+    const keyWeek = P.keyWeek || 37;
+    const keyDate = keyAppt ? parseDate(keyAppt.date) : new Date(edd - (280 - keyWeek * 7) * DAY);
     const gaAt = (date) => 280 - daysBetween(date, edd);
-    ctx = { edd, daysLeft, gaDays, ga, wk, stitchDate, gaAt };
+    ctx = { edd, daysLeft, gaDays, ga, wk, keyDate, keyWeek, gaAt };
   }
 
   // ── Hero ──
   function renderHero() {
-    const { edd, daysLeft, gaDays, ga, wk, stitchDate } = ctx;
+    const { edd, daysLeft, gaDays, ga, wk, keyDate, keyWeek } = ctx;
+    const keyLabel = P.keyLabel || "Full term";
     $("topName").textContent = P.babyFull;
     $("eyebrow").textContent = "Due " + fmt(edd, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
     $("babyName").textContent = P.baby;
@@ -116,7 +124,7 @@
 
     const marks = [
       { wk: 24, label: "24w", short: "24" }, { wk: 28, label: "28w", short: "28" }, { wk: 32, label: "32w", short: "32" },
-      { wk: P.stitchOutWeek || 37, label: "stitch out", short: "37" }, { wk: 40, label: "due", short: "40" }
+      { wk: keyWeek, label: P.keyMark || "full term", short: String(keyWeek) }, { wk: 40, label: "due", short: "40" }
     ];
     Charts.track($("track"), { ga, marks });
 
@@ -124,13 +132,13 @@
     $("sPct").textContent = Math.min(100, Math.round(gaDays / 280 * 100)) + "%";
     const ms = [
       [28, "Third trimester in"], [32, "32 weeks in"], [34, "34 weeks in"],
-      [P.stitchOutWeek || 37, "Full term in"], [40, "Due date in"]
+      [keyWeek, "Full term in"], [40, "Due date in"]
     ].find(([w]) => w * 7 > gaDays);
     if (ms) { const n = ms[0] * 7 - gaDays; $("sNext").textContent = plural(n, "day"); $("sNextL").textContent = ms[1]; }
     else { $("sNext").textContent = "Any day"; $("sNextL").textContent = "Next"; }
-    const sd = daysBetween(TODAY, stitchDate);
-    if (sd >= 0) { $("sStitch").textContent = plural(sd, "day"); $("sStitchL").textContent = `Stitch out · ${fmt(stitchDate, { month: "short", day: "numeric" })}`; }
-    else { $("sStitch").textContent = "Done"; $("sStitchL").textContent = "Stitch out"; }
+    const sd = daysBetween(TODAY, keyDate);
+    if (sd >= 0) { $("sKey").textContent = plural(sd, "day"); $("sKeyL").textContent = `${keyLabel} · ${fmt(keyDate, { month: "short", day: "numeric" })}`; }
+    else { $("sKey").textContent = "Done"; $("sKeyL").textContent = keyLabel; }
   }
 
   // ── Size ──
@@ -138,18 +146,41 @@
   function renderSize() {
     const w = Math.min(40, Math.max(20, ctx.wk));
     const s = R.size.find((x) => x.wk === w);
-    $("fruitEmoji").textContent = s.fe;
+    const I = window.ILLUS;
+    const art = (k, label) => (I && I.has(k)) ? I.svg(k, label) : `<span class="emoji">${R.size.find((z) => z.wk === k).fe}</span>`;
+    $("sizeArt").innerHTML = art(w, s.fun);
     $("fruitName").textContent = s.fun;
     $("sizeNums").innerHTML = `<b>${lbOz(s.g)}</b> · ${grams(s.g)} · about ${s.in} in long`;
-    $("produceLine").textContent = `${s.fruit}  In produce terms: ${s.name}`;
-    $("devLine").innerHTML = s.dev ? `<b>This week:</b> ${esc(s.dev)} <span class="dev-src">Mayo Clinic</span>` : "";
-    $("devLine").hidden = !s.dev;
+    $("produceLine").textContent = `In produce terms: ${s.name} ${s.fruit}`;
     $("sizeStrip").innerHTML = [w - 1, w, w + 1].map((k) => {
       const x = R.size.find((z) => z.wk === k);
       if (!x) return `<div class="ss empty"></div>`;
       const tag = k === w ? "This week" : k < w ? "Last week" : "Next week";
-      return `<div class="ss${k === w ? " now" : ""}" title="${esc(x.fun)}"><span class="ss-e">${x.fe}</span><span class="ss-w">${tag}</span><span class="ss-g">${lbOz(x.g)}</span></div>`;
+      return `<div class="ss${k === w ? " now" : ""}" title="${esc(x.fun)}"><span class="ss-e">${art(k, x.fun)}</span><span class="ss-w">${tag}</span><span class="ss-g">${lbOz(x.g)}</span></div>`;
     }).join("");
+  }
+
+  // ── Margot this week: development, abilities, Abbey's side, one thing to try ──
+  const EVL = { strong: "Strong data", some: "Some data", practice: "Practice wisdom", descriptive: "Observed norm", resource: "Resource", myth: "Myth check", history: "Lesson from history" };
+  function renderWeek() {
+    const W = window.WEEKLY; const card = document.querySelector(".wk");
+    if (!W) { card.hidden = true; return; }
+    const keys = Object.keys(W.weeks).map(Number).sort((a, b) => a - b);
+    const w = Math.min(keys[keys.length - 1], Math.max(keys[0], ctx.wk));
+    const d = W.weeks[w];
+    $("wkBadge").textContent = `Week ${w}`;
+    $("wkDoing").textContent = d.doing;
+    const earlier = keys.filter((k) => k < w).flatMap((k) => W.weeks[k].new);
+    const chips = [...W.base, ...earlier].map((t) => `<span class="wk-chip">${esc(t)}</span>`)
+      .concat(d.new.map((t) => `<span class="wk-chip new"><b>New</b> ${esc(t)}</span>`));
+    $("wkCan").innerHTML = chips.reverse().join("");
+    const nk = keys.find((k) => k > w);
+    $("wkNext").innerHTML = nk ? `<span>Coming in week ${nk}:</span> ${esc(W.weeks[nk].new.join(" · "))}` : "";
+    $("wkNext").hidden = !nk;
+    $("wkMom").textContent = d.mom;
+    $("wkTry").textContent = d.try;
+    $("wkEv").textContent = EVL[d.ev] || ""; $("wkEv").className = "ev " + (d.ev || "");
+    $("wkSrc").textContent = "Sources: " + d.src.join(" · ");
   }
 
   // ── Tip ──
@@ -170,19 +201,25 @@
     draw();
   }
 
-  // ── For the two of you: a quote, a conversation, a baby basic (each rotates daily) ──
+  // ── For the two of you: an expert excerpt, a conversation, a baby basic, a parent hack (each rotates daily) ──
   function renderTogether() {
     const T = window.TOGETHER; if (!T) return;
     const day = Math.floor((TODAY - new Date(2026, 0, 1)) / DAY);
     // Different step sizes (coprime with each list's length) so every item shows once before anything repeats.
-    const idx = { quote: day % T.quotes.length, talk: (day * 7) % T.talks.length, basic: (day * 5) % T.basics.length, hack: (day * 3) % T.hacks.length };
+    const idx = { expert: day % T.experts.length, talk: (day * 7) % T.talks.length, basic: (day * 5) % T.basics.length, hack: (day * 3) % T.hacks.length };
     const draw = {
-      quote() { const q = T.quotes[idx.quote];
-        $("tgQuote").textContent = q.idea ? q.q : `\u201C${q.q}\u201D`;
-        $("tgBy").textContent = `${q.idea ? "The idea, from " : "\u2014 "}${q.by}${q.src ? ", " + q.src : ""}`; },
+      expert() {
+        const e = T.experts[idx.expert];
+        $("exWho").textContent = e.who; $("exRole").textContent = e.role || "";
+        $("exEv").textContent = EVL[e.ev] || ""; $("exEv").className = "ev " + (e.ev || "");
+        $("exLine").textContent = e.line ? `\u201C${e.line}\u201D` : ""; $("exLine").hidden = !e.line;
+        $("exT").textContent = e.t;
+        $("exUs").innerHTML = `<b>For us</b> ${esc(e.us)}`;
+        $("exSrc").textContent = "Source: " + e.src;
+      },
       talk() { const t = T.talks[idx.talk]; $("tgTalkTag").textContent = t.tag; $("tgTalk").textContent = t.q; },
       basic() {
-        const b = T.basics[idx.basic], EV = { strong: "Strong data", some: "Some data", practice: "Practice wisdom", descriptive: "Observed norm", resource: "Resource" };
+        const b = T.basics[idx.basic], EV = EVL;
         $("tgBasicTag").textContent = b.tag; $("tgBasic").textContent = b.t;
         $("tgBasicEv").textContent = EV[b.ev] || ""; $("tgBasicEv").className = "ev " + (b.ev || "");
         $("tgBasicNote").textContent = b.note || ""; $("tgBasicNote").hidden = !b.note;
@@ -190,7 +227,7 @@
       },
       hack() { const h = T.hacks[idx.hack]; $("tgHackTag").textContent = h.tag; $("tgHack").textContent = h.t; }
     };
-    const len = { quote: T.quotes.length, talk: T.talks.length, basic: T.basics.length, hack: T.hacks.length };
+    const len = { expert: T.experts.length, talk: T.talks.length, basic: T.basics.length, hack: T.hacks.length };
     Object.keys(draw).forEach((k) => draw[k]());
     document.querySelectorAll(".together [data-next]").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.next; idx[k] = (idx[k] + 1) % len[k]; draw[k]();

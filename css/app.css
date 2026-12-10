@@ -355,3 +355,66 @@ main { max-width: 1140px; margin: 0 auto; padding: max(14px, env(safe-area-inset
 .ev.practice, .ev.descriptive, .ev.resource { color: var(--ink-faint); }
 .tg-note { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); border-left: 2px solid var(--rule); padding-left: 10px; }
 .foot p b { color: var(--ink); font-weight: 600; }
+
+/* ── Size illustrations ── */
+.il-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.size-row { gap: 14px; }
+.size-art { width: 132px; height: 132px; flex: none; display: grid; place-items: center; border-radius: 22px;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, var(--cream) 62%, var(--sand) 130%); box-shadow: inset 0 0 0 1px var(--rule-soft); }
+.size-art .illus { width: 124px; height: 124px; display: block; }
+.size-art .emoji { font-size: 56px; }
+.size-txt { min-width: 0; }
+.size-txt .obj { margin: 10px 0 0; padding: 0; background: none; font-size: 12.5px; color: var(--ink-faint); }
+.ss-e { height: 46px; display: grid; place-items: center; }
+.ss-e .illus { width: 46px; height: 46px; display: block; }
+.ss:not(.now) .ss-e .illus { opacity: .8; }
+@media (max-width: 400px) { .size-art { width: 108px; height: 108px; } .size-art .illus { width: 100px; height: 100px; } }
+
+/* ── Margot this week ── */
+.wk { background: linear-gradient(160deg, var(--paper) 0%, var(--paper) 55%, var(--blush-soft) 130%); }
+.wk-badge { font: 600 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mauve-deep); background: var(--blush); padding: 4px 10px; border-radius: 999px; }
+.wk-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; margin-top: 6px; }
+.wk-k { font: 600 10.5px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px; }
+.wk-doing { font: 500 21px/1.42 var(--serif); color: var(--ink); margin: 0 0 20px; font-variant-numeric: lining-nums; }
+.wk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wk-chip { font-size: 12.5px; line-height: 1.3; margin: 0; letter-spacing: 0; text-transform: none; font-weight: 400; padding: 4px 10px; border-radius: 999px; background: var(--sage-mist); color: var(--sage-deep); }
+.wk-chip.new { background: var(--mauve-deep); color: #FFF; }
+.wk-chip.new b { font: 600 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-right: 4px; opacity: .85; }
+.wk-next { margin: 12px 0 0; font-size: 13px; color: var(--ink-soft); }
+.wk-next span { font-weight: 600; color: var(--ink); }
+.wk-side { display: flex; flex-direction: column; gap: 12px; }
+.wk-box { padding: 14px 16px; border-radius: 14px; background: var(--paper); border: 1px solid var(--rule); }
+.wk-box.wk-try { background: var(--sage-mist); border-color: transparent; }
+.wk-box .tg-tags { margin-bottom: 8px; }
+.wk-box .tg-tags .wk-k { margin: 0; }
+.wk-p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.wk-src { margin: 16px 0 0; font-size: 11.5px; color: var(--ink-faint); }
+@media (max-width: 760px) { .wk-grid { grid-template-columns: 1fr; gap: 18px; } .wk-doing { font-size: 19px; } }
+
+/* ── For the two of you: expert row on top, three panels below ── */
+.tg-grid { grid-template-columns: repeat(3, 1fr); }
+.tg, .tg:nth-child(odd), .tg:nth-child(even) { padding: 16px 20px 18px; border-right: 0; border-top: 0; }
+.tg-expert { grid-column: 1 / -1; padding: 4px 0 20px !important; border-bottom: 1px solid var(--rule); }
+.tg-talk { padding-left: 0 !important; border-right: 1px solid var(--rule) !important; }
+.tg-basic { border-right: 1px solid var(--rule) !important; }
+.tg-hack { padding-right: 0 !important; }
+.ex-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; }
+.ex-who { margin: 0; font: 600 26px/1.15 var(--serif); color: var(--ink); }
+.ex-role { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.ex-head .ev { align-self: center; }
+.ex-line { font-size: 22px; margin: 2px 0 12px; padding-left: 14px; border-left: 3px solid var(--mauve-light); }
+.ex-t { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--ink); }
+.ex-cols { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; align-items: start; }
+.ex-side .ex-us { margin-top: 0; }
+@media (max-width: 900px) { .ex-cols { grid-template-columns: 1fr; gap: 0; } .ex-side .ex-us { margin-top: 12px; } }
+.ex-us { margin: 12px 0 0; font-size: 14.5px; color: var(--ink); padding: 12px 14px; background: var(--sage-mist); border-radius: 12px; line-height: 1.5; }
+.ex-us b { font: 600 10px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sage-deep); margin-right: 6px; }
+.ev.myth { border-color: var(--mauve-light); color: var(--mauve-deep); }
+.ev.history { border-color: #D7C3A2; color: #8A6420; }
+@media (max-width: 900px) {
+  .tg-grid { grid-template-columns: 1fr; }
+  .tg-talk, .tg-basic, .tg-hack { padding: 16px 0 !important; border-right: 0 !important; border-top: 1px solid var(--rule) !important; }
+  .tg-talk { border-top: 0 !important; }
+  .ex-who { font-size: 23px; }
+}
+@media (max-width: 520px) { .size-art { width: 100px; height: 100px; border-radius: 18px; } .size-art .illus { width: 92px; height: 92px; } .size .size-name { font-size: 20px; } }
