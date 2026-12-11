@@ -125,6 +125,52 @@
     <p id="wkSrc" class="wk-src"></p>
   </section>
 
+  <section class="card nr" aria-label="New in the research">
+    <div class="card-top">
+      <h2 class="label">New in the research</h2>
+      <div class="nr-nav"><span id="nrCount" class="nr-count"></span><button class="icon-btn" id="nrPrev" aria-label="Previous finding">‹</button><button class="icon-btn" id="nrNext" aria-label="Next finding">›</button></div>
+    </div>
+    <div class="nr-meta"><span id="nrYr" class="nr-yr"></span><span id="nrTag" class="tg-tag"></span><span id="nrEv" class="ev"></span></div>
+    <h3 id="nrH" class="nr-h"></h3>
+    <div class="ex-cols">
+      <p id="nrT" class="ex-t"></p>
+      <div class="ex-side">
+        <p id="nrUs" class="ex-us"></p>
+        <p id="nrSrc" class="tg-by"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card pb" aria-label="Newborn playbook">
+    <div class="card-head">
+      <div><h2 class="label">Newborn playbook</h2><p class="pb-sub">The practical stuff for the first months, with sources.</p></div>
+    </div>
+    <p class="pb-k">A typical day, by age</p>
+    <div id="pbStages" class="pb-stages"></div>
+    <p class="pb-note">Ranges, not rules. Every baby runs her own clock; follow her cues.</p>
+    <div class="tabs pb-tabs" role="tablist" id="pbTabs"></div>
+    <ul id="pbList" class="pb-list"></ul>
+  </section>
+
+  <section class="card cv" aria-label="Claim versus data">
+    <div class="card-top">
+      <h2 class="label">Claim vs. data</h2>
+      <div class="nr-nav"><span id="cvCount" class="nr-count"></span><button class="icon-btn" id="cvPrev" aria-label="Previous claim">‹</button><button class="icon-btn" id="cvNext" aria-label="Next claim">›</button></div>
+    </div>
+    <p class="pb-k">Skepticism by the numbers</p>
+    <div id="cvStats" class="cv-stats"></div>
+    <div class="cv-card">
+      <div class="nr-meta"><span id="cvTopic" class="tg-tag"></span><span id="cvVerdict" class="cv-verdict"></span></div>
+      <blockquote id="cvClaim" class="cv-claim"></blockquote>
+      <div class="cv-cols">
+        <div class="cv-side"><p class="pb-k">What you'll hear</p><p id="cvHeard" class="cv-p"></p></div>
+        <div class="cv-side cv-data"><p class="pb-k">What the data show</p><p id="cvData" class="cv-p"></p></div>
+      </div>
+      <p id="cvUs" class="ex-us"></p>
+      <p id="cvSrc" class="tg-by"></p>
+    </div>
+  </section>
+
   <section class="card together" aria-label="For the two of you">
     <h2 class="label">For the two of you</h2>
     <div class="tg-grid">
@@ -176,7 +222,7 @@
     </div>
     <div id="pane-surv" class="pane">
       <div id="survChart" class="chart"></div>
-      <p class="note">Share of live-born babies who went home from the hospital, by the week they were born. Filled dots are the weeks still ahead.</p>
+      <p class="note">Share of live-born babies who survived, by the week they were born, using the newest US data for each range: 2020–22 for 22–25 weeks, 2013–18 for 26–28, and every US birth in 2024 for 29–36. Hover a dot for its source.</p>
     </div>
     <div id="pane-comp" class="pane" hidden>
       <div id="compLegend" class="legend"></div>
@@ -185,7 +231,7 @@
     </div>
     <div id="pane-stay" class="pane" hidden>
       <div id="stayChart" class="chart"></div>
-      <p class="note">Median days in the hospital for babies who went home, by the week they were born. From 26 to 32 weeks, each extra week cut the stay by at least 8 days.</p>
+      <p class="note">Median days in the hospital for babies who went home, by the week they were born (births 2008–11, the most detailed per-week US study). From 26 to 32 weeks, each extra week cut the stay by at least 8 days.</p>
     </div>
     <p class="caveat">Averages from large US research networks, not a prediction for Margot. Ask your doctors about her own odds. Sources are at the bottom.</p>
   </article>
@@ -233,6 +279,9 @@
 <script src="data/public.js"></script>
 <script src="data/together.js"></script>
 <script src="data/weekly.js"></script>
+<script src="data/research.js"></script>
+<script src="data/playbook.js"></script>
+<script src="data/claims.js"></script>
 <script src="data/illus.js"></script>
 <script src="data/private.enc.js"></script>
 <script src="js/vault.js"></script>

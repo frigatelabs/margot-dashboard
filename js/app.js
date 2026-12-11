@@ -14,6 +14,7 @@
   const now = new Date();
   const TODAY = qd ? parseDate(qd) : new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const daysBetween = (a, b) => Math.round((b - a) / DAY);
+  const dayIndex = () => Math.floor((TODAY - new Date(2026, 0, 1)) / DAY);
   const fmt = (d, o) => d.toLocaleDateString("en-US", o);
   const wd = (days) => `${Math.floor(days / 7)}w${days % 7}d`;
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -78,7 +79,8 @@
     if (X.tips) R.tips = R.tips.concat(X.tips);
     ["talks", "hacks", "basics"].forEach((k) => { if (X[k] && T[k]) T[k] = T[k].concat(X[k]); });
     if (window.ILLUS && !$("ilDefs")) document.body.insertAdjacentHTML("afterbegin", window.ILLUS.defs.replace("<svg ", '<svg id="ilDefs" '));
-    renderHero(); renderSize(); renderWeek(); renderTip(); renderTogether(); renderContacts(); renderResearch(); renderSources();
+    renderHero(); renderSize(); renderWeek(); renderResearchFeed(); renderTip();
+    $("nrPrev").onclick = () => renderResearchFeed(-1); $("nrNext").onclick = () => renderResearchFeed(1); renderPlaybook(); renderClaims(); $("cvPrev").onclick = () => renderClaims(-1); $("cvNext").onclick = () => renderClaims(1); renderTogether(); renderContacts(); renderResearch(); renderSources();
     renderShared();
     renderCharts();
     scheduleDayRollover();
@@ -158,6 +160,53 @@
       const tag = k === w ? "This week" : k < w ? "Last week" : "Next week";
       return `<div class="ss${k === w ? " now" : ""}" title="${esc(x.fun)}"><span class="ss-e">${art(k, x.fun)}</span><span class="ss-w">${tag}</span><span class="ss-g">${lbOz(x.g)}</span></div>`;
     }).join("");
+  }
+
+  // ── New in the research: one recent finding a day, with prev/next ──
+  let nrI = 0;
+  function renderResearchFeed(step) {
+    const L = window.RESEARCH, card = document.querySelector(".nr");
+    if (!L || !L.length) { card.hidden = true; return; }
+    if (step === undefined) nrI = dayIndex() % L.length; else nrI = (nrI + step + L.length) % L.length;
+    const r = L[nrI];
+    $("nrYr").textContent = r.yr; $("nrTag").textContent = r.tag;
+    $("nrEv").textContent = EVL[r.ev] || ""; $("nrEv").className = "ev " + (r.ev || "");
+    $("nrH").textContent = r.h; $("nrT").textContent = r.t;
+    $("nrUs").innerHTML = `<b>For us</b> ${esc(r.us)}`;
+    $("nrSrc").textContent = "Source: " + r.src;
+    $("nrCount").textContent = `${nrI + 1} of ${L.length}`;
+  }
+
+  // ── Newborn playbook: stage table + tabbed tips ──
+  let pbTab = "first";
+  function renderPlaybook() {
+    const PB = window.PLAYBOOK, card = document.querySelector(".pb");
+    if (!PB) { card.hidden = true; return; }
+    $("pbStages").innerHTML = PB.stages.map((st) => `<div class="pb-stage"><p class="pb-age">${esc(st.age)}</p><p class="pb-head">${esc(st.head)}</p>` +
+      st.rows.map(([k, v]) => `<div class="pb-row"><span>${esc(k)}</span><p>${esc(v)}</p></div>`).join("") + `</div>`).join("");
+    $("pbTabs").innerHTML = Object.entries(PB.tabs).map(([k, t]) => `<button role="tab" data-pb="${k}" class="${k === pbTab ? "on" : ""}" aria-selected="${k === pbTab}">${esc(t.label)}</button>`).join("");
+    $("pbTabs").querySelectorAll("button").forEach((b) => { b.onclick = () => { pbTab = b.dataset.pb; renderPlaybook(); }; });
+    $("pbList").innerHTML = PB.tabs[pbTab].items.map((it) => `<li><b>${esc(it.b)}</b><span>${esc(it.t)}</span><em>${esc(it.s)}</em></li>`).join("");
+  }
+
+  // ── Claim vs. data: one skeptic claim a day, both sides, with a verdict ──
+  const VERDICT = { right: "Skeptics were right", partly: "Partly right", debated: "Genuinely debated", unproven: "No good evidence", wrong: "Data say no" };
+  let cvI = 0;
+  function renderClaims(step) {
+    const C = window.CLAIMS, card = document.querySelector(".cv");
+    if (!C) { card.hidden = true; return; }
+    if (step === undefined) {
+      $("cvStats").innerHTML = C.stats.map((x) => `<div class="cv-stat"><b>${esc(x.n)}</b><span>${esc(x.l)}</span><em>${esc(x.s)}</em></div>`).join("");
+      cvI = (dayIndex() * 7) % C.claims.length;
+    } else cvI = (cvI + step + C.claims.length) % C.claims.length;
+    const c = C.claims[cvI];
+    $("cvTopic").textContent = c.topic;
+    $("cvVerdict").textContent = VERDICT[c.v] || ""; $("cvVerdict").className = "cv-verdict " + c.v;
+    $("cvClaim").textContent = `\u201C${c.claim}\u201D`;
+    $("cvHeard").textContent = c.heard; $("cvData").textContent = c.data;
+    $("cvUs").innerHTML = `<b>For us</b> ${esc(c.us)}`;
+    $("cvSrc").textContent = "Sources: " + c.src;
+    $("cvCount").textContent = `${cvI + 1} of ${C.claims.length}`;
   }
 
   // ── Margot this week: development, abilities, Abbey's side, one thing to try ──
@@ -248,7 +297,7 @@
     const sv = R.survival.find((x) => x.wk === wkS);
     const born = ctx.wk >= 37
       ? `Full term. <em>37+ weeks</em> is the finish line.`
-      : `Born at ${wkS} weeks, about <em>${Math.round(sv.pct)} in 100</em> babies go home.` +
+      : `Born at ${wkS} weeks, about <em>${Math.round(sv.pct)} in 100</em> babies survive.` +
         `<span class="then">${nextBits(wkS)}</span>`;
     $("survHeadline").innerHTML = born;
 
@@ -260,8 +309,8 @@
         line: { pts: R.survival.map((r) => ({ x: r.wk, y: r.pct, r })), color: "var(--sage-deep)", dots: true },
         today: ctx.wk <= 36 ? wkS : null, todayLabel: "this week", shadePast: ctx.wk <= 36,
         callout: ctx.wk <= 36 ? { x: wkS, y: sv.pct, label: `${Math.round(sv.pct)}%`, dy: 28 } : null,
-        aria: "Survival to discharge by week of birth, 22 to 36 weeks",
-        tip: (p) => `<b>Born at ${p.r.wk} weeks</b><br>${p.r.pct}% went home<br><span class="tt-sub">${p.r.n} babies · ${p.r.src === "bell" ? "NICHD NRN 2013–18" : "NICHD MFMU 2008–11"}</span>`
+        aria: "Survival by week of birth, 22 to 36 weeks, newest US data",
+        tip: (p) => `<b>Born at ${p.r.wk} weeks</b><br>${p.r.pct}% survived<br><span class="tt-sub">${p.r.n ? esc(p.r.n) + " · " : ""}${esc((R.survivalSrc || {})[p.r.src] || "")}</span>`
       });
     }
     if (activeTab === "comp") {
@@ -275,7 +324,7 @@
         height: 260, today: Math.min(36, Math.max(23, ctx.wk)) === ctx.wk ? ctx.wk : null,
         rows: R.outcomes.map((r) => ({ x: r.wk, r, parts: [
           { key: "death", v: r.death, color: C.death }, { key: "major", v: r.major, color: C.major }, { key: "minor", v: r.minor, color: C.minor }] })),
-        tip: (row) => { const r = row.r; return `<b>Born at ${r.wk} weeks</b><br>Did not survive: ${r.death}%<br>Major complication: ${r.major}%<br>Minor only: ${r.minor}%<br>None: ${r.none}%<br><span class="tt-sub">NICHD MFMU 2008–11, singletons</span>`; }
+        tip: (row) => { const r = row.r; return `<b>Born at ${r.wk} weeks</b><br>Did not survive: ${r.death}%<br>Major complication: ${r.major}%<br>Minor only: ${r.minor}%<br>None: ${r.none}%<br><span class="tt-sub">NICHD MFMU, born 2008–11 · most detailed per-week US data</span>`; }
       });
       renderCompDetail();
     }
@@ -283,7 +332,7 @@
       Charts.bars($("stayChart"), {
         height: 240, today: ctx.wk >= 23 && ctx.wk <= 36 ? ctx.wk : null, yMax: 120, yTicks: [0, 30, 60, 90, 120], yFmt: (v) => v + "d",
         color: "var(--sage)", rows: R.outcomes.map((r) => ({ x: r.wk, v: r.los })),
-        tip: (r) => `<b>Born at ${r.x} weeks</b><br>Median ${r.v} days in hospital<br><span class="tt-sub">survivors · NICHD MFMU 2008–11</span>`
+        tip: (r) => `<b>Born at ${r.x} weeks</b><br>Median ${r.v} days in hospital<br><span class="tt-sub">survivors · NICHD MFMU, born 2008–11</span>`
       });
     }
     renderGrowth();
@@ -305,7 +354,7 @@
         (w < 28 ? `<p class="detail-title">At 28 weeks these drop to: brain bleed ${R.complications[6].ivh}%, chronic lung disease ${R.complications[6].bpd}%.</p>` : "");
     } else if (w >= 29 && w <= 36) {
       const r = R.outcomes.find((x) => x.wk === w);
-      el.innerHTML = `<p class="detail-title">If born at ${w} weeks (NICHD MFMU, singletons)</p>` +
+      el.innerHTML = `<p class="detail-title">If born at ${w} weeks (NICHD MFMU singletons, born 2008–11; survival has improved since)</p>` +
         metric(r.major + "%", "Major complication", "brain bleed, NEC, BPD, seizures…") +
         metric(r.minor + "%", "Minor only", "mostly breathing help (RDS) or jaundice") +
         metric(r.none + "%", "No complication") +

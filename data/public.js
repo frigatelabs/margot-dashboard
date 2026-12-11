@@ -5,31 +5,40 @@
 
 window.REF = {
 
-  // ── Survival to hospital discharge, % of live-born infants, by completed week ──
-  // 22–28 wk: NICHD Neonatal Research Network, 10,877 infants born 2013–2018 at 19 US centers.
-  //           Bell EF et al. JAMA 2022;327(3):248-263. Table 2.
-  // 29–36 wk: NICHD MFMU Network APEX cohort, 8,334 singletons born 2008–2011 at 25 US hospitals.
-  //           Manuck TA et al. Am J Obstet Gynecol 2016;215(1):103.e1-14. Table 3 (100 − death %).
+  // ── Survival by completed week of birth (newest US data for each range) ──
+  // 22–25 wk: Vermont Oxford Network, 22,953 infants born 2020–2022 at 636 US hospitals with level 3–4 NICUs.
+  //           Edwards EM et al. Pediatrics 2024;154(4):e2024065963. Survival to discharge, all live-born infants.
+  // 26–28 wk: NICHD Neonatal Research Network, 10,877 infants born 2013–2018 (Bell EF et al. JAMA 2022, Table 2).
+  //           Still the newest US per-week figures for these weeks.
+  // 29–36 wk: CDC/NCHS linked birth/infant death file, all US births in 2024 (NVSR 75-3, June 2026, Table 2).
+  //           Survival to age 1 = 100 − infant deaths per 1,000 ÷ 10. CDC reports grouped weeks (28–31, 32–33, 34–36),
+  //           and counts every baby, including those with birth defects and twins, so it's conservative for a healthy singleton.
   survival: [
-    { wk: 22, pct: 10.9, n: "60/549",    src: "bell" },
-    { wk: 23, pct: 49.4, n: "535/1083",  src: "bell" },
-    { wk: 24, pct: 69.9, n: "972/1391",  src: "bell" },
-    { wk: 25, pct: 79.2, n: "1266/1599", src: "bell" },
+    { wk: 22, pct: 24.9, n: "",          src: "von" },
+    { wk: 23, pct: 52.8, n: "",          src: "von" },
+    { wk: 24, pct: 71.1, n: "",          src: "von" },
+    { wk: 25, pct: 82.1, n: "",          src: "von" },
     { wk: 26, pct: 87.6, n: "1608/1835", src: "bell" },
     { wk: 27, pct: 90.3, n: "1787/1979", src: "bell" },
     { wk: 28, pct: 94.0, n: "2267/2412", src: "bell" },
-    { wk: 29, pct: 98.1, n: "209/213",   src: "manuck" },
-    { wk: 30, pct: 98.5, n: "258/262",   src: "manuck" },
-    { wk: 31, pct: 99.0, n: "309/312",   src: "manuck" },
-    { wk: 32, pct: 99.8, n: "450/451",   src: "manuck" },
-    { wk: 33, pct: 99.8, n: "638/639",   src: "manuck" },
-    { wk: 34, pct: 100,  n: "1058/1058", src: "manuck" },
-    { wk: 35, pct: 100,  n: "1477/1477", src: "manuck" },
-    { wk: 36, pct: 100,  n: "3117/3117", src: "manuck" }
+    { wk: 29, pct: 95.7, n: "28–31 wk group", src: "cdc" },
+    { wk: 30, pct: 95.7, n: "28–31 wk group", src: "cdc" },
+    { wk: 31, pct: 95.7, n: "28–31 wk group", src: "cdc" },
+    { wk: 32, pct: 98.0, n: "32–33 wk group", src: "cdc" },
+    { wk: 33, pct: 98.0, n: "32–33 wk group", src: "cdc" },
+    { wk: 34, pct: 99.2, n: "34–36 wk group", src: "cdc" },
+    { wk: 35, pct: 99.2, n: "34–36 wk group", src: "cdc" },
+    { wk: 36, pct: 99.2, n: "34–36 wk group", src: "cdc" }
   ],
+  survivalSrc: {
+    von:  "Vermont Oxford Network · born 2020–22 · 636 US hospitals",
+    bell: "NICHD Neonatal Research Network · born 2013–18",
+    cdc:  "CDC · every US birth in 2024 · survival to age 1"
+  },
 
   // ── Outcome mix by completed week (each baby counted once, most severe category) ──
-  // Manuck 2016, Table 3. major = IVH III/IV, seizures, HIE, NEC II/III, BPD, or PPHN.
+  // Manuck 2016, Table 3 (births 2008–2011). Still the most detailed week-by-week US breakdown of complications
+  // and hospital stay across 23–36 weeks; newer studies report survival but not this per-week detail. major = IVH III/IV, seizures, HIE, NEC II/III, BPD, or PPHN.
   // minor = treated hypotension, IVH I/II, NEC I, RDS, or treated jaundice.
   // los = median hospital stay for survivors, days (Table 5).
   outcomes: [
@@ -70,6 +79,8 @@ window.REF = {
 
   // ── Size by week ──
   // grams: Hadlock FP et al. Radiology 1991;181:129-133 (50th percentile EFW; SD ≈ ±12.7%).
+  //        Old, but it's still the US standard: SMFM Consult #52 (2020, reaffirmed 2024) recommends Hadlock,
+  //        and it's what ultrasound software uses for the percentile on scan reports, so the chart matches the reports.
   // inches: typical crown-to-heel length (approximate, commonly cited reference values).
   size: [
     { wk: 20, g: 331,  in: 10.1, fruit: "🍌", name: "a banana", fe: "📺", fun: "As long as a TV remote from 1998, the one with 60 buttons nobody touched" },
@@ -115,7 +126,7 @@ window.REF = {
   // ── Daily tips. Picked by day from the ones whose week range includes today. ──
   tips: [
     { from: 27, to: 36, t: "Tdap window is open (27–36 weeks). ACOG recommends it every pregnancy so pertussis antibodies cross to the baby before birth — ask at the next OB visit if it isn't done.", s: "ACOG 2026 Maternal Immunization Schedule" },
-    { from: 30, to: 36, t: "RSV plan: either Abrysvo for Mom at 32w0d–36w6d in season, or the nirsevimab antibody shot for the baby after birth — one or the other, not both. Decide with the OB/pediatrician.", s: "ACOG 2026 schedule; Immunize.org" },
+    { from: 30, to: 36, t: "RSV options are one or the other, not both: Abrysvo for Mom at 32w0d–36w6d, or an antibody shot for the baby after birth (nirsevimab, or clesrovimab, which was added in 2025). For 2026–27, ACOG widened the pregnancy window to Sept 1–Mar 1.", s: "ACOG 2026–27 respiratory season guidance; MMWR 2025 (clesrovimab)" },
     { from: 28, to: 40, t: "Learn her movement pattern. A common method: time how long 10 movements take, same time each day. If movement drops off from her normal, call L&D that day — don't wait until morning.", s: "NIH StatPearls: Decreased Fetal Movement" },
     { from: 27, to: 40, t: "Go to sleep on your side from 28 weeks. Back-sleeping in late pregnancy was linked to higher stillbirth risk in observational studies. Waking up on your back is fine — just roll over.", s: "RCOG; Heazell et al., EClinicalMedicine 2018" },
     { from: 20, to: 40, t: "Preeclampsia warning signs: headache that won't go away, spots or blurry vision, pain under the right ribs, sudden face/hand swelling, shortness of breath. Any of these = call now.", s: "ACOG: Preeclampsia and High Blood Pressure FAQ" },
@@ -140,20 +151,25 @@ window.REF = {
     { from: 27, to: 40, t: "Shortness of breath from a growing uterus is normal. Sudden shortness of breath, chest pain or a racing heart is not; call right away.", s: "ACOG" },
     { from: 27, to: 40, t: "Food safety still matters: skip deli meats unless heated until steaming, unpasteurized cheeses and raw sprouts (listeria risk).", s: "ACOG / CDC" },
     { from: 27, to: 40, t: "Fish 2–3 servings a week from low-mercury choices (salmon, shrimp, cod, tilapia) is good for her brain. Skip swordfish, king mackerel and bigeye tuna.", s: "FDA / EPA advice about eating fish" },
-    { from: 27, to: 40, t: "Caffeine: keeping it under 200 mg a day (about one 12-oz coffee) is the standard advice.", s: "ACOG CO 462" },
+    { from: 27, to: 40, t: "Caffeine: under 200 mg a day (about one 12-oz coffee) is the official line. NIH cohort data found even ~50 mg a day linked to slightly smaller babies who stayed a bit shorter at ages 4–8. It's observational and the gaps are small, but less is probably better.", s: "ACOG CO 462; Gleason et al., JAMA Netw Open 2021 & 2022" },
     { from: 28, to: 40, t: "Lying flat on your back late in pregnancy can make you dizzy as the uterus presses on a big vein. Roll to your side and it passes.", s: "ACOG FAQ" },
     { from: 30, to: 40, t: "Colostrum may leak from late pregnancy on. Normal, and a sign the milk factory is warming up.", s: "AAP HealthyChildren" },
-    { from: 30, to: 40, t: "Ask the OB about the hospital's policy on delayed cord clamping. ACOG recommends waiting at least 30–60 seconds for healthy term and preterm babies.", s: "ACOG CO 814" },
+    { from: 30, to: 40, t: "Ask about delayed cord clamping. ACOG says at least 30–60 seconds. For preterm babies, a 2023 Lancet analysis of 48 trials found deferred clamping cut deaths before discharge, and longer waits (2+ minutes) looked best.", s: "ACOG CO 814; Seidler et al., Lancet 2023 (iCOMP)" },
     { from: 32, to: 40, t: "Nesting energy is real. Use it for the jobs that matter (car seat, bag, freezer meals), not for repainting the nursery at 37 weeks.", s: "Practical" },
     { from: 33, to: 40, t: "Pick up the hospital pre-registration paperwork and insurance pre-authorization now, so none of it happens in triage.", s: "Practical" },
     { from: 37, to: 42, t: "Water breaking can be a gush or a slow trickle. Note the time and the color (clear is normal; green or brown, tell them right away) and call L&D.", s: "ACOG FAQ" },
+    { from: 20, to: 40, t: "Acetaminophen (Tylenol) is still ACOG's first choice for fever and pain. The FDA started a label-change process in Sept 2025 over autism/ADHD associations, but sibling-comparison studies of millions of kids (which control for family factors) found no link. Untreated fever carries its own risks. Lowest dose that works, shortest time.", s: "ACOG Practice Advisory, Sept 2025; Ahlqvist et al., JAMA 2024" },
+    { from: 28, to: 40, t: "Ask the hospital whether they measure blood loss after birth (a calibrated drape or weighing pads) rather than eyeballing it. In a 2023 trial of 210,000 births, early measured detection plus a treatment bundle cut severe hemorrhage by 60%.", s: "Gallos et al., NEJM 2023 (E-MOTIVE)" },
     { from: 27, to: 40, t: "Sleep on your side with a pillow between your knees and one under your belly. A wedge behind your back stops you rolling flat.", s: "ACOG FAQ" },
     { from: 27, to: 40, t: "Constipation from iron and progesterone is common: water, fiber, walking within your limits, and ask before using any laxative.", s: "ACOG FAQ: Problems of the Digestive System" }
   ],
 
   sources: [
+    ["Edwards EM et al. Survival of Infants Born at 22 to 25 Weeks' Gestation Receiving Care in the NICU: 2020–2022. Pediatrics 2024;154(4):e2024065963.", "https://publications.aap.org/pediatrics/article/154/4/e2024065963/199459"],
+    ["Ely DM, Driscoll AK. Infant Mortality in the United States, 2024: Data From the Period Linked Birth/Infant Death File. NVSR 75(3), June 2026.", "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-03.pdf"],
     ["Bell EF et al. Mortality, In-Hospital Morbidity, Care Practices, and 2-Year Outcomes for Extremely Preterm Infants in the US, 2013–2018. JAMA 2022;327(3):248-263.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767441/"],
     ["Manuck TA et al. Preterm Neonatal Morbidity and Mortality by Gestational Age: A Contemporary Cohort. Am J Obstet Gynecol 2016;215(1):103.e1-14.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4921282/"],
+    ["SMFM Consult Series #52: Diagnosis and management of fetal growth restriction (2020, reaffirmed 2024) — recommends the Hadlock reference.", "https://publications.smfm.org/publications/289-society-for-maternal-fetal-medicine-consult-series-52/"],
     ["Hadlock FP et al. In Utero Analysis of Fetal Growth: A Sonographic Weight Standard. Radiology 1991;181:129-133.", "https://pubmed.ncbi.nlm.nih.gov/1887021/"],
     ["ACOG 2026 Maternal Immunization Schedule.", "https://www.acog.org/programs/immunization-for-women"],
     ["NICHD Extremely Preterm Birth Outcomes Tool (individualized estimates for 22–25 wk).", "https://www.nichd.nih.gov/research/supported/EPBO"]
