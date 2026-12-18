@@ -165,6 +165,17 @@ window.REF = {
   ],
 
   sources: [
+    ["Zhou et al. 2014, goat vs cow milk formula RCT (Br J Nutr)", "https://pubmed.ncbi.nlm.nih.gov/24502951/"],
+    ["Carlson et al. 2021, linoleic acid in infant formula (Adv Nutr)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8634410"],
+    ["Timby et al. 2017, MFGM in infant formula review", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5347108"],
+    ["Li et al. 2019, MFGM + lactoferrin RCT (J Pediatr)", "https://pubmed.ncbi.nlm.nih.gov/31668885/"],
+    ["Koo et al. 2006, palm olein and bone mineralization review", "https://agris.fao.org/search/es/records/65de1e320f3e94b9e5cab5d4"],
+    ["Benjamin-van Aalst et al. 2024, goat milk allergy review (Nutrients)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11314217/"],
+    ["AAP: why formula instead of cow's milk", "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/why-formula-instead-of-cows-milk.aspx"],
+    ["Al-Safi et al. 2011, delayed postpartum preeclampsia", "https://www.ncbi.nlm.nih.gov/pubmed/21979459"],
+    ["East et al., Cochrane 2020, cooling for perineal pain", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8094618"],
+    ["Lee & Gay 2011, bedroom changes and new parents' sleep (RCTs)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3066036"],
+
     ["Edwards EM et al. Survival of Infants Born at 22 to 25 Weeks' Gestation Receiving Care in the NICU: 2020–2022. Pediatrics 2024;154(4):e2024065963.", "https://publications.aap.org/pediatrics/article/154/4/e2024065963/199459"],
     ["Ely DM, Driscoll AK. Infant Mortality in the United States, 2024: Data From the Period Linked Birth/Infant Death File. NVSR 75(3), June 2026.", "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-03.pdf"],
     ["Bell EF et al. Mortality, In-Hospital Morbidity, Care Practices, and 2-Year Outcomes for Extremely Preterm Infants in the US, 2013–2018. JAMA 2022;327(3):248-263.", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8767441/"],

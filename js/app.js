@@ -78,6 +78,8 @@
     const X = P.extra || {}, T = window.TOGETHER || {};
     if (X.tips) R.tips = R.tips.concat(X.tips);
     ["talks", "hacks", "basics"].forEach((k) => { if (X[k] && T[k]) T[k] = T[k].concat(X[k]); });
+    // Personal playbook items (e.g. Abbey's recovery, our formula picks) are merged into the public tabs.
+    if (X.playbook && window.PLAYBOOK) Object.entries(X.playbook).forEach(([k, list]) => { const tab = window.PLAYBOOK.tabs[k]; if (tab && Array.isArray(list)) tab.items = tab.items.concat(list); });
     if (window.ILLUS && !$("ilDefs")) document.body.insertAdjacentHTML("afterbegin", window.ILLUS.defs.replace("<svg ", '<svg id="ilDefs" '));
     renderHero(); renderSize(); renderWeek(); renderResearchFeed(); renderTip();
     $("nrPrev").onclick = () => renderResearchFeed(-1); $("nrNext").onclick = () => renderResearchFeed(1); renderPlaybook(); renderClaims(); $("cvPrev").onclick = () => renderClaims(-1); $("cvNext").onclick = () => renderClaims(1); renderTogether(); renderContacts(); renderResearch(); renderSources();
@@ -374,7 +376,9 @@
     const typAt = (w) => { const a = R.size.find((s) => s.wk === Math.floor(w)), b = R.size.find((s) => s.wk === Math.floor(w) + 1) || a; return a.g + (b.g - a.g) * (w - Math.floor(w)); };
     const scans = (P.scans || []).map((s) => {
       const gd = ctx.gaAt(parseDate(s.date)), typ = typAt(gd / 7);
-      return `<li><span><b>${s.label || "Scan"}</b> · ${fmt(parseDate(s.date), { month: "short", day: "numeric" })} · ${wd(gd)}</span><span class="r"><b>${grams(s.grams)}</b> · ${Math.round(s.grams / typ * 100)}% of typical</span></li>`;
+      const pct = s.pct ? `${esc(s.pct)} percentile` : `${Math.round(s.grams / typ * 100)}% of typical`;
+      const note = s.note ? `<span class="scan-note">${esc(s.note)}</span>` : "";
+      return `<li><span><b>${esc(s.label || "Scan")}</b> · ${fmt(parseDate(s.date), { month: "short", day: "numeric" })} · ${wd(gd)}</span><span class="r"><b>${grams(s.grams)}</b> · ${pct}</span>${note}</li>`;
     });
     const nextScan = (S.appts || []).slice().sort((a, b) => a.date.localeCompare(b.date)).find((a) => a.kind === "scan" && parseDate(a.end || a.date) >= TODAY);
     if (nextScan) scans.push(`<li><span><b>Next:</b> ${nextScan.title}</span><span class="r">${nextScan.tbd ? "book by " + fmt(parseDate(nextScan.end || nextScan.date), { month: "short", day: "numeric" }) : fmt(parseDate(nextScan.date), { month: "short", day: "numeric" })}</span></li>`);

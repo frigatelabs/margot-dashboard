@@ -473,3 +473,6 @@ main { max-width: 1140px; margin: 0 auto; padding: max(14px, env(safe-area-inset
   .cv-stats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 6px; margin-right: -20px; padding-right: 20px; }
   .cv-stat { flex: 0 0 64%; scroll-snap-align: start; }
 }
+
+#scanList li { flex-wrap: wrap; }
+.scan-note { flex-basis: 100%; margin-top: 3px; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
